@@ -57,11 +57,15 @@ async function renderTodo( _id, title, done, time, date ) {
 
 
 
-  const spanElforTitle = document.createElement("span");
-  spanElforTitle.id = `${_id}`;
-  spanElforTitle.innerHTML = title;
-  spanElforTitle.ondblclick = function() {
-    editTodoInline(spanElforTitle, `${spanElforTitle.id}`);
+  const aElforTitle = document.createElement("a");
+  aElforTitle.href = title
+  aElforTitle.id = `${_id}`;
+  aElforTitle.innerHTML = title;
+  aElforTitle.style.textDecoration = "none";
+  aElforTitle.style.fontWeight = 700;
+  aElforTitle.style.color = "black"
+  aElforTitle.ondblclick = function() {
+    editTodoInline(aElforTitle, `${aElforTitle.id}`);
   }
 
   const divEl = document.createElement("div");
@@ -86,7 +90,7 @@ async function renderTodo( _id, title, done, time, date ) {
   spanElforEdit.className = "operations";
   spanElforEdit.innerHTML = edit;
   spanElforEdit.onclick = () => {
-    editTodoInline(spanElforTitle, _id);
+    editTodoInline(aElforTitle, _id);
   }
   
   const spanElforCross = document.createElement("span");
@@ -109,7 +113,7 @@ async function renderTodo( _id, title, done, time, date ) {
   divEl.appendChild(spanElforTime);
   divEl.appendChild(spanElforDate);
   
-  liEl.appendChild(spanElforTitle);
+  liEl.appendChild(aElforTitle);
   
   liEl.appendChild(divEl);
   
